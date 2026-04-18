@@ -1,0 +1,32 @@
+{
+  "name": "guild-meet-websocket-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prince214/guild-meet-server.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/prince214/guild-meet-server/issues"
+  },
+  "homepage": "https://github.com/prince214/guild-meet-server#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "socket.io": "^4.8.3",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.3"
+  }
+}

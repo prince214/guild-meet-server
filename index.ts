@@ -9,11 +9,19 @@ interface PlayerData {
   y: number;
 }
 
+const LOCAL_DEV_ORIGIN = "http://localhost:3000";
+
 function corsOrigin(): string | string[] {
+  const origins = new Set<string>([LOCAL_DEV_ORIGIN]);
   const raw = process.env.CORS_ORIGIN?.trim();
-  if (!raw) return "http://localhost:3000";
-  const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
-  return parts.length === 1 ? parts[0]! : parts;
+  if (raw) {
+    for (const part of raw.split(",")) {
+      const s = part.trim();
+      if (s) origins.add(s);
+    }
+  }
+  const list = [...origins];
+  return list.length === 1 ? list[0]! : list;
 }
 
 const PORT = Number(process.env.PORT) || 3001;
